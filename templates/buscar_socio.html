@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Buscar socio{% endblock %}
+{% block content %}
+    <h1>Buscar socio</h1>
+    <form method="get">
+        <label>Nombre o Apellidos:
+            <input type="text" name="query" value="{{ request.args.get('query', '') }}" required>
+        </label>
+        <input type="submit" value="Buscar">
+    </form>
+    {% if resultados %}
+        {% if request.args.get('ver_id') %}
+            {% set r = resultados[0] %}
+            <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+                <div style="border:1px solid #ccc; border-radius:10px; padding:24px 32px; margin-bottom:32px; box-shadow:0 2px 8px #eee; max-width:700px; min-width:340px; background:#fff; display:flex; flex-direction:column; align-items:center;">
+                    <div style="width:100%; display:flex; flex-wrap:wrap; gap:16px 32px; justify-content:space-between; margin-bottom:18px;">
+                        <div style="flex:1 1 220px;"><strong>Número Socio:</strong> {{ r.socio['NUMERO_SOCIO'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Nombre:</strong> {{ r.socio['NOMBRE'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Apellidos:</strong> {{ r.socio['APELLIDOS'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>DNI:</strong> {{ r.socio['DNI'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Dirección:</strong> {{ r.socio['DIRECCION'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Población:</strong> {{ r.socio['POBLACION'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Código Postal:</strong> {{ codigo_postal_dict[r.socio['CODIGO_POSTAL']] if r.socio['CODIGO_POSTAL'] in codigo_postal_dict else r.socio['CODIGO_POSTAL'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Teléfono:</strong> {{ r.socio['TELEFONO'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Forma Pago:</strong> {{ forma_pago_dict[r.socio['FORMA_PAGP']] if r.socio['FORMA_PAGP'] in forma_pago_dict else r.socio['FORMA_PAGP'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Fecha Alta:</strong> {{ r.socio['FECHA_ALTA'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Fecha Baja:</strong> {{ r.socio['FECHA_BAJA'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Email:</strong> {{ r.socio['email'] }}</div>
+                    </div>
+                    <div style="display:flex; flex-direction:row; gap:12px; align-items:center; width:100%; justify-content:flex-end;">
+                        <form action="" method="get" style="margin:0; padding:0;">
+                            <input type="hidden" name="query" value="{{ query }}">
+                            <input type="hidden" name="ver_id" value="{{ r.socio['Id'] }}">
+                            <button type="submit" style="padding:2px 8px; min-width:60px;">VER</button>
+                        </form>
+                        <form action="{{ url_for('editar', id=r.socio['Id']) }}" method="get" style="margin:0; padding:0;">
+                            <button type="submit" style="padding:2px 8px; min-width:60px;">EDITAR</button>
+                        </form>
+                    </div>
+                    <h2 style="margin-top:32px;">Pagos</h2>
+                    <table style="width:100%;">
+                        <tr>
+                            <th>ID Pago</th>
+                            <th>Fecha</th>
+                            <th>Importe</th>
+                        </tr>
+                        {% for pago in r.pagos %}
+                        <tr>
+                            <td>{{ pago['Id'] }}</td>
+                            <td>{{ pago['FECHA'] }}</td>
+                            <td>{{ pago['IMPORTE'] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </table>
+                    <h3 style="margin-top:18px;">Añadir nuevo pago</h3>
+                    <form method="post" style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+                        <input type="hidden" name="ID_NUMERO_SOCIO" value="{{ r.socio['Id'] }}">
+                        <label>Fecha: <input type="text" name="FECHA" placeholder="dd/mm/yyyy" required></label>
+                        <label>Importe: <input type="number" name="IMPORTE" step="0.01" required></label>
+                        <button type="submit">Añadir pago</button>
+                    </form>
+                </div>
+            </div>
+        {% else %}
+            {% for r in resultados %}
+            <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+                <div style="border:1px solid #ccc; border-radius:10px; padding:24px 32px; margin-bottom:32px; box-shadow:0 2px 8px #eee; max-width:700px; min-width:340px; background:#fff; display:flex; flex-direction:column; align-items:center;">
+                    <div style="width:100%; display:flex; flex-wrap:wrap; gap:16px 32px; justify-content:space-between; margin-bottom:18px;">
+                        <div style="flex:1 1 220px;"><strong>Número Socio:</strong> {{ r.socio['NUMERO_SOCIO'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Nombre:</strong> {{ r.socio['NOMBRE'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Apellidos:</strong> {{ r.socio['APELLIDOS'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>DNI:</strong> {{ r.socio['DNI'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Dirección:</strong> {{ r.socio['DIRECCION'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Población:</strong> {{ r.socio['POBLACION'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Código Postal:</strong> {{ codigo_postal_dict[r.socio['CODIGO_POSTAL']] if r.socio['CODIGO_POSTAL'] in codigo_postal_dict else r.socio['CODIGO_POSTAL'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Teléfono:</strong> {{ r.socio['TELEFONO'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Forma Pago:</strong> {{ forma_pago_dict[r.socio['FORMA_PAGP']] if r.socio['FORMA_PAGP'] in forma_pago_dict else r.socio['FORMA_PAGP'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Fecha Alta:</strong> {{ r.socio['FECHA_ALTA'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Fecha Baja:</strong> {{ r.socio['FECHA_BAJA'] }}</div>
+                        <div style="flex:1 1 220px;"><strong>Email:</strong> {{ r.socio['email'] }}</div>
+                    </div>
+                    <div style="display:flex; flex-direction:row; gap:12px; align-items:center; width:100%; justify-content:flex-end;">
+                        <form action="" method="get" style="margin:0; padding:0;">
+                            <input type="hidden" name="query" value="{{ query }}">
+                            <input type="hidden" name="ver_id" value="{{ r.socio['Id'] }}">
+                            <button type="submit" style="padding:2px 8px; min-width:60px;">VER</button>
+                        </form>
+                        <form action="{{ url_for('editar', id=r.socio['Id']) }}" method="get" style="margin:0; padding:0;">
+                            <button type="submit" style="padding:2px 8px; min-width:60px;">EDITAR</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% endif %}
+    {% elif request.args.get('query') %}
+        <p>No se encontró ningún socio con ese nombre o apellidos.</p>
+    {% endif %}
+    <a href="{{ url_for('index') }}">Volver al menú</a>
+{% endblock %}

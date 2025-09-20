@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Editar socio{% endblock %}
+{% block content %}
+    <h1 style="text-align:center;">Editar socio</h1>
+    <div style="display:flex; flex-direction:column; align-items:center; width:100%;">
+        <div style="padding:24px 32px; margin-bottom:32px; max-width:700px; min-width:340px;">
+            <form method="post" style="width:100%;">
+                <div style="width:100%; display:flex; flex-wrap:wrap; gap:16px 32px; justify-content:space-between; margin-bottom:18px;">
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Número Socio:</strong><input type="number" name="NUMERO_SOCIO" value="{{ socio['NUMERO_SOCIO'] }}" required style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Nombre:</strong><input type="text" name="NOMBRE" value="{{ socio['NOMBRE'] }}" required style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Apellidos:</strong><input type="text" name="APELLIDOS" value="{{ socio['APELLIDOS'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>DNI:</strong><input type="text" name="DNI" value="{{ socio['DNI'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Dirección:</strong><input type="text" name="DIRECCION" value="{{ socio['DIRECCION'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Población:</strong><input type="text" name="POBLACION" value="{{ socio['POBLACION'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Código Postal:</strong><input type="number" name="CODIGO_POSTAL" value="{{ socio['CODIGO_POSTAL'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Teléfono:</strong><input type="text" name="TELEFONO" value="{{ socio['TELEFONO'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;">
+                        <strong>Forma Pago:</strong>
+                        <select name="FORMA_PAGP" required style="flex:1;">
+                            <option value="">Seleccione una opción</option>
+                            {% for fp in forma_pagos %}
+                                <option value="{{ fp['Id'] }}" {% if fp['Id'] == socio['FORMA_PAGP'] %}selected{% endif %}>{{ fp['FORMA_PAGO'] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Fecha Alta:</strong><input type="text" name="FECHA_ALTA" value="{{ socio['FECHA_ALTA'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Fecha Baja:</strong><input type="text" name="FECHA_BAJA" value="{{ socio['FECHA_BAJA'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;"><strong>Email:</strong><input type="email" name="email" value="{{ socio['email'] }}" style="flex:1;"></div>
+                    <div style="flex:1 1 220px; display:flex; align-items:center; gap:8px;">
+                        <label>
+                            <input type="checkbox" name="EN_ALTA" value="1" {% if socio['EN_ALTA'] %}checked{% endif %}>
+                            Socio en alta
+                        </label>
+                    </div>
+                </div>
+                <div style="width:100%; display:flex; justify-content:flex-end;">
+                    <input type="submit" value="Guardar cambios" style="padding:6px 18px;">
+                </div>
+            </form>
+        </div>
+        <a href="{{ url_for('socios') }}">Volver al listado</a>
+    </div>
+{% endblock %}

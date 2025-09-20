@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú principal</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Gestión de la Asociación</h1>
+    <style>
+        .menu-botones {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            margin-top: 60px;
+            min-height: 60vh;
+        }
+        .menu-botones button {
+            background-color: #1a4a72;
+            color: #fff;
+            border: none;
+            padding: 32px 48px;
+            border-radius: 12px;
+            font-size: 1.3em;
+            font-weight: bold;
+            text-decoration: none;
+            box-shadow: 0 4px 16px rgba(26,74,114,0.12);
+            transition: background 0.2s, color 0.2s, transform 0.1s;
+            width: 320px;
+            text-align: center;
+            cursor: pointer;
+            margin: 0;
+            display: block;
+        }
+        .menu-botones button:hover {
+            background-color: #145080;
+            color: #b3d1e6;
+            transform: scale(1.04);
+        }
+    </style>
+    <div class="menu-botones">
+        <button onclick="location.href='{{ url_for('socios') }}'">Listado de socios</button>
+        <button onclick="location.href='{{ url_for('agregar') }}'">Agregar socio</button>
+        <button onclick="location.href='{{ url_for('pagos_por_socio') }}'">Consultar pagos por socio</button>
+        <button onclick="location.href='{{ url_for('buscar_socio') }}'">Buscar socio</button>
+        <button onclick="location.href='{{ url_for('cuotas_vencidas') }}'">Cuotas vencidas</button>
+        <button onclick="location.href='{{ url_for('cuotas_por_anio') }}'">Cuotas cobradas por año</button>
+    </div>
+</body>
+</html>

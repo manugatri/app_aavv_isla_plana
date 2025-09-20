@@ -1,0 +1,12 @@
+# Base de datos y variables sensibles
+aavv_isla_plana.sqlite
+.env
+# Backups
+/backups/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+# Archivos temporales
+*.db
+*.sqlite3

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Pagos por socio{% endblock %}
+{% block content %}
+    <h1>Consultar pagos por socio</h1>
+    <form method="get">
+        <label>Seleccione el socio:
+            <select name="socio_id">
+                {% for socio in socios %}
+                    <option value="{{ socio['Id'] }}">{{ socio['NUMERO_SOCIO'] }} - {{ socio['NOMBRE'] }} {{ socio['APELLIDOS'] }}</option>
+                {% endfor %}
+            </select>
+        </label>
+        <input type="submit" value="Consultar">
+    </form>
+    {% if pagos %}
+        <h2>Pagos de {{ socio_nombre }}</h2>
+        <table>
+            <tr>
+                <th>ID Pago</th>
+                <th>Fecha</th>
+                <th>Importe</th>
+            </tr>
+            {% for pago in pagos %}
+            <tr>
+                <td>{{ pago['Id'] }}</td>
+                <td>{{ pago['FECHA'] }}</td>
+                <td>{{ pago['IMPORTE'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+    <a href="{{ url_for('index') }}">Volver al menú</a>
+{% endblock %}

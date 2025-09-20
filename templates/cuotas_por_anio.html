@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Cuotas cobradas por año{% endblock %}
+{% block content %}
+    <h1>Cuotas cobradas por año</h1>
+    <form method="get">
+        <label>Año:
+            <input type="number" name="anio" value="{{ request.args.get('anio', '') }}" required>
+        </label>
+        <input type="submit" value="Consultar">
+    </form>
+    {% if anio %}
+        <h2>Total cobrado en {{ anio }}: <strong>{{ total }} €</strong></h2>
+        <h3>Desglose de cuotas</h3>
+        <table>
+            <tr>
+                <th>Número Socio</th>
+                <th>Socio</th>
+                <th>Fecha</th>
+                <th>Importe</th>
+            </tr>
+            {% for cuota in cuotas %}
+            <tr>
+                <td>{{ cuota['NUMERO_SOCIO'] }}</td>
+                <td>{{ cuota['NOMBRE'] }} {{ cuota['APELLIDOS'] }}</td>
+                <td>{{ cuota['FECHA'] }}</td>
+                <td>{{ cuota['IMPORTE'] }} €</td>
+            </tr>
+            {% endfor %}
+        </table>
+        {% if cuotas|length == 0 %}
+            <p>No hay cuotas cobradas en ese año.</p>
+        {% endif %}
+    {% endif %}
+    <a href="{{ url_for('index') }}">Volver al menú</a>
+{% endblock %}

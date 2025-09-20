@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Cuotas vencidas{% endblock %}
+{% block content %}
+    <h1>Socios con cuotas vencidas</h1>
+    <table>
+        <tr>
+            <th>Número Socio</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>Teléfono</th>
+            <th>Email</th>
+            <th>Fecha último pago</th>
+            <th>Días desde último pago</th>
+            <th>Cuotas pagadas</th>
+        </tr>
+        {% for socio in socios %}
+        <tr>
+            <td>{{ socio['NUMERO_SOCIO'] }}</td>
+            <td>{{ socio['NOMBRE'] }}</td>
+            <td>{{ socio['APELLIDOS'] }}</td>
+            <td>{{ socio['TELEFONO'] }}</td>
+            <td>{{ socio['email'] }}</td>
+            <td>{{ socio['FECHA_ULTIMO_PAGO'] }}</td>
+            <td>{{ socio['DIAS_DESDE_ULTIMO_PAGO'] }}</td>
+            <td>
+                <ul>
+                {% for cuota in socio['CUOTAS'] %}
+                    <li>{{ cuota['FECHA'] }} - {{ cuota['IMPORTE'] }} €</li>
+                {% endfor %}
+                </ul>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% if socios|length == 0 %}
+        <p>No hay socios con cuotas vencidas.</p>
+    {% endif %}
+    <a href="{{ url_for('index') }}">Volver al menú</a>
+{% endblock %}

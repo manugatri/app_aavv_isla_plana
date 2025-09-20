@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Agregar socio{% endblock %}
+{% block content %}
+    <h1>Agregar socio</h1>
+    <form method="post">
+        <label>Número Socio: <input type="number" name="NUMERO_SOCIO" required></label>
+        <label>Nombre: <input type="text" name="NOMBRE" required></label>
+        <label>Apellidos: <input type="text" name="APELLIDOS"></label>
+        <label>DNI: <input type="text" name="DNI"></label>
+        <label>Dirección: <input type="text" name="DIRECCION"></label>
+        <label>Población: <input type="text" name="POBLACION"></label>
+        <label>Código Postal: <input type="number" name="CODIGO_POSTAL"></label>
+        <label>Teléfono: <input type="text" name="TELEFONO"></label>
+            <label>Forma Pago:
+                <select name="FORMA_PAGP" required>
+                    <option value="">Seleccione una opción</option>
+                    {% for fp in forma_pagos %}
+                        <option value="{{ fp['Id'] }}">{{ fp['FORMA_PAGO'] }}</option>
+                    {% endfor %}
+                </select>
+            </label>
+        <label>Fecha Alta: <input type="text" name="FECHA_ALTA"></label>
+        <label>Fecha Baja: <input type="text" name="FECHA_BAJA"></label>
+        <label>Email: <input type="email" name="email"></label>
+        <label>
+            <input type="checkbox" name="EN_ALTA" value="1" checked>
+            Socio en alta
+        </label>
+        <input type="submit" value="Guardar">
+    </form>
+    <a href="{{ url_for('socios') }}">Volver al listado</a>
+{% endblock %}

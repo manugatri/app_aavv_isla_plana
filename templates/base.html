@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Asociación de Vecinos{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul class="menu">
+                <li><a href="{{ url_for('index') }}">Inicio</a></li>
+                <li><a href="{{ url_for('socios') }}">Listado de socios</a></li>
+                <li><a href="{{ url_for('agregar') }}">Agregar socio</a></li>
+                <li><a href="{{ url_for('pagos_por_socio') }}">Consultar pagos por socio</a></li>
+                <li><a href="{{ url_for('buscar_socio') }}">Buscar socio</a></li>
+                <li><a href="{{ url_for('cuotas_vencidas') }}">Cuotas vencidas</a></li>
+                <li><a href="{{ url_for('cuotas_por_anio') }}">Cuotas cobradas por año</a></li>
+            </ul>
+        </nav>
+    </header>
+    {% block content %}{% endblock %}
+</body>
+</html>

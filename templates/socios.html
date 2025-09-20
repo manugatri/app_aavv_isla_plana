@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Listado de socios{% endblock %}
+{% block content %}
+    <h1>Socios</h1>
+    <a href="{{ url_for('index') }}">Volver al menú</a>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>Número Socio</th>
+            <th>Nombre</th>
+            <th>Apellidos</th>
+            <th>DNI</th>
+            <th>Dirección</th>
+            <th>Población</th>
+            <th>Código Postal</th>
+            <th>Teléfono</th>
+            <th>Forma Pago</th>
+            <th>Fecha Alta</th>
+            <th>Fecha Baja</th>
+            <th>Email</th>
+            <th>Acciones</th>
+        </tr>
+        {% for socio in socios %}
+        <tr>
+            <td>{{ socio['Id'] }}</td>
+            <td>{{ socio['NUMERO_SOCIO'] }}</td>
+            <td>{{ socio['NOMBRE'] }}</td>
+            <td>{{ socio['APELLIDOS'] }}</td>
+            <td>{{ socio['DNI'] }}</td>
+            <td>{{ socio['DIRECCION'] }}</td>
+            <td>{{ socio['POBLACION'] }}</td>
+            <td>{{ codigo_postal_dict[socio['CODIGO_POSTAL']] if socio['CODIGO_POSTAL'] in codigo_postal_dict else socio['CODIGO_POSTAL'] }}</td>
+            <td>{{ socio['TELEFONO'] }}</td>
+            <td>{{ forma_pago_dict[socio['FORMA_PAGP']] if socio['FORMA_PAGP'] in forma_pago_dict else socio['FORMA_PAGP'] }}</td>
+            <td>{{ socio['FECHA_ALTA'] }}</td>
+            <td>{{ socio['FECHA_BAJA'] }}</td>
+            <td>{{ socio['email'] }}</td>
+            <td><a href="{{ url_for('editar', id=socio['Id']) }}">Editar</a></td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('agregar') }}">Agregar nuevo socio</a>
+{% endblock %}
